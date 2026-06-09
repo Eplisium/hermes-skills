@@ -14,16 +14,15 @@ echo "y" | hermes skills install <identifier>
 | Category | Skill | Description |
 |----------|-------|-------------|
 | **gaming** | [minecraft-server-builder](skills/gaming/minecraft-server-builder/) | Comprehensive Minecraft server builder — all server types, modpacks, Docker, performance tuning, security, networking |
+| **gaming** | [wow-server-emulator](skills/gaming/wow-server-emulator/) | Comprehensive WoW private server emulator guide — all emulator cores, expansions, databases, scripting, Docker, repacks, community resources |
 
 ## Structure
 
 ```
 skills/
 ├── gaming/
-│   └── minecraft-server-builder/
-│       ├── SKILL.md
-│       ├── references/
-│       └── scripts/
+│   ├── minecraft-server-builder/
+│   └── wow-server-emulator/
 ├── <future-category>/
 │   └── <future-skill>/
 └── ...
