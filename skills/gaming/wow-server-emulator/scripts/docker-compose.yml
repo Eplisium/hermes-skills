@@ -1,0 +1,36 @@
+version: '3.8'
+services:
+  mysql:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-change_me_root}
+      MYSQL_DATABASE: acore_auth
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    restart: unless-stopped
+
+  azerothcore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - mysql
+    ports:
+      - "3724:3724"
+      - "8085:8085"
+    volumes:
+      - ./data:/opt/azerothcore/data
+      - ./logs:/opt/azerothcore/logs
+    environment:
+      - MYSQL_HOST=mysql
+      - MYSQL_PORT=3306
+      - MYSQL_USER=acore
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-change_me_acore}
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local

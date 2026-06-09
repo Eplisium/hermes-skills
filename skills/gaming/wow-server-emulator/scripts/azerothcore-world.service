@@ -1,0 +1,28 @@
+# azerothcore-world.service
+# Place in /etc/systemd/system/
+# Create 'wow' user: sudo useradd -r -s /bin/false wow
+
+[Unit]
+Description=AzerothCore World Server (Warcraft 3.3.5a)
+After=network.target mysql.service azerothcore-auth.service
+Requires=mysql.service
+
+[Service]
+Type=simple
+User=wow
+Group=wow
+WorkingDirectory=/opt/azerothcore/bin
+ExecStart=/opt/azerothcore/bin/worldserver
+Restart=on-failure
+RestartSec=10
+OOMScoreAdjust=-1000
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/azerothcore/bin /opt/azerothcore/logs /opt/azerothcore/data
+
+[Install]
+WantedBy=multi-user.target
