@@ -129,7 +129,7 @@ Authserver and worldserver must bind to `0.0.0.0` in their confs for the `127.0.
 
 ```bash
 # Step 1: extract raw WMO data (~20-30 min against full ChromieCraft client)
-cd "/path/to/.../WoW 3.3.5a/ChromieCraft_3.3.5a"
+cd "/path/to/WoW-3.3.5a-client"
 /path/to/bin/mapextractor           # → creates maps/ and dbc/ in cwd
 /path/to/bin/vmap4extractor         # → creates Buildings/ (raw WMO data)
 

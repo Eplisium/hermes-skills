@@ -12,6 +12,8 @@ numbers come from live APIs rather than memory.
 # One skill, with all its references/scripts/templates
 hermes skills install Eplisium/hermes-skills/skills/gaming/minecraft-server-builder
 hermes skills install Eplisium/hermes-skills/skills/gaming/wow-server-emulator
+hermes skills install Eplisium/hermes-skills/skills/gaming/wow-server-developer
+hermes skills install Eplisium/hermes-skills/skills/gaming/minecraft-plugin-dev
 
 # Or add the whole repo as a skill source
 hermes skills tap add Eplisium/hermes-skills
@@ -23,6 +25,8 @@ hermes skills tap add Eplisium/hermes-skills
 |----------|-------|---------|-------------|
 | **gaming** | [minecraft-server-builder](skills/gaming/minecraft-server-builder/) | 2.2.0 | Build, upgrade, tune and fix any Minecraft Java server (Paper, Purpur, Folia, Velocity, Fabric, NeoForge, Forge, Docker, modpacks). Live-version + checksum-verified download script, stdlib RCON, hot/restic backups, 26.x upgrade playbook and gotchas, plugin compat for 26.3, perf tuning, security, UDP/voice port proofs. Verified on Minecraft 26.3 (Java 25). |
 | **gaming** | [wow-server-emulator](skills/gaming/wow-server-emulator/) | 1.7.0 | WoW private server guide: every emulator core (TrinityCore, AzerothCore, MaNGOS, CMaNGOS, SkyFire, Cata Preservation Project), Vanilla through Midnight (TC master 12.1.5), TDB releases, building from source, MariaDB shims, bit-exact SRP6 account creation, Eluna scripting, web admin panels, WSL2 networking, 41 hard-won pitfalls. |
+| **gaming** | [wow-server-developer](skills/gaming/wow-server-developer/) | 1.1.0 | Development *on* a running WoW server: Eluna Lua scripting across every core, C++ scripts, SQL recipes and cross-expansion schema differences, auth protocols (SRP6/GRUNT/BNet), DBC/DB2 formats and custom items, NPCBots setup, gossip NPCs, teleporters, community script/module catalogs, schema migration and mega-SQL conversion scripts. Vanilla through Midnight (12.x). |
+| **gaming** | [minecraft-plugin-dev](skills/gaming/minecraft-plugin-dev/) | 1.0.0 | Writing and fixing Paper/Bukkit plugins for Minecraft 26.x: modern Paper API, 26.x pitfalls, patterns, GUI polish, client-side fake blocks, clickable entities, EssentialsX and CMI hooks, economy and bound items, a full testing playbook, review checklist and tick profiling. |
 
 ## What changed in this refresh
 
@@ -41,6 +45,10 @@ hermes skills tap add Eplisium/hermes-skills
 - **Installs again:** the old copy tripped Hermes's skill scanner (verdict DANGEROUS on two `rm -rf` doc lines,
   so `hermes skills install` refused it). Both skills now scan SAFE and install with all their files.
 
+**New: wow-server-developer 1.1 and minecraft-plugin-dev 1.0**
+- Two development skills published for the first time, each a companion to the server-setup skill above it.
+- Both scrubbed of host paths, realm/plugin names and credentials (DB examples use `trinity` / `change_me`, plugin examples use `com.example` / `My*`), and both scan SAFE.
+
 ## Structure
 
 ```
@@ -49,9 +57,15 @@ skills/
     ├── minecraft-server-builder/
     │   ├── SKILL.md  README.md
     │   └── scripts/  references/  templates/
-    └── wow-server-emulator/
-        ├── SKILL.md  README.md
-        └── scripts/  references/  templates/
+    ├── wow-server-emulator/
+    │   ├── SKILL.md  README.md
+    │   └── scripts/  references/  templates/
+    ├── wow-server-developer/
+    │   ├── SKILL.md
+    │   └── scripts/  references/
+    └── minecraft-plugin-dev/
+        ├── SKILL.md
+        └── scripts/  references/
 ```
 
 ## Adding Skills
