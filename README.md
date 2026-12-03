@@ -38,6 +38,8 @@ hermes skills tap add Eplisium/hermes-skills
 - Retail tracking: 12.x is **Midnight**, not The War Within; TrinityCore master allows build 12.1.5.70961.
 - New TDBs: master 1210.26091, 3.3.5 335.26091, cata_classic 442.26081. Star counts and module list refreshed.
 - Machine-specific paths and realm names removed so every example is portable.
+- **Installs again:** the old copy tripped Hermes's skill scanner (verdict DANGEROUS on two `rm -rf` doc lines,
+  so `hermes skills install` refused it). Both skills now scan SAFE and install with all their files.
 
 ## Structure
 
