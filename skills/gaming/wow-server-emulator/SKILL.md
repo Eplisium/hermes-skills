@@ -159,7 +159,7 @@ Legacy WotLK emulator.
 - **Status:** Historical/legacy, not actively developed
 - **Best for:** Historical reference, learning
 
-#### OregonCore ⭐ 162 (no commits since 2019-11, treat as archived) (no commits since 2019-11, treat as archived) (no commits since 2019-11, treat as archived)
+#### OregonCore ⭐ 162 (no commits since 2019-11, treat as archived)
 
 Burning Crusade emulator.
 
