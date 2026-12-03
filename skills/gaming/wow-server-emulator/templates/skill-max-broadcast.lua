@@ -25,10 +25,10 @@ local CONFIG = {
 
     -- Server-wide broadcast. %s = player name, %d = skill cap, %s = skill name.
     -- |cffXXXXXX...|r is a WoW color code; |3 is a smiley-heart smilie.
-    MSG  = "|cff69ccf0[MyRealm]|r |cffFFD100%s|r has reached |cffFF66CCmax %d|r in |cffFFD100%s|r — please love! <3",
+    MSG  = "|cff69ccf0[MyRealm]|r |cffFFD100%s|r has reached |cffFF66CCmax %d|r in |cffFFD100%s|r",
 
     -- Personal note to the player whose skill just maxed.
-    SELF = "|cffFF66CCYou have mastered %s (%d) — please love! <3",
+    SELF = "|cffFF66CCYou have mastered %s (%d)",
 }
 
 ----------------------------------------------------------------------

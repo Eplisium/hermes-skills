@@ -1,9 +1,9 @@
 ---
 name: wow-server-emulator
-description: "Comprehensive World of Warcraft private server emulator guide — covers all emulator cores (TrinityCore, AzerothCore, MaNGOS, CMaNGOS, SkyFire, ArcEmu, OregonCore, Cataclysm Preservation Project), every expansion from Vanilla through The War Within, repacks, databases (TDB), tools (Keira3, Eluna), scripting, Docker deployment, building from source, and community resources. Current for June 2026."
+description: "Comprehensive World of Warcraft private server emulator guide — covers all emulator cores (TrinityCore, AzerothCore, MaNGOS, CMaNGOS, SkyFire, ArcEmu, OregonCore, Cataclysm Preservation Project), every expansion from Vanilla through Midnight, repacks, databases (TDB), tools (Keira3, Eluna), scripting, Docker deployment, building from source, and community resources. Current for December 2026."
 tags: [world-of-warcraft, wow, gaming, server, emulator, trinitycore, azerothcore, mangos, private-server]
 platforms: [linux, macos, windows]
-version: 1.6.0
+version: 1.7.0
 author: Eplisium
 created_by: agent
 metadata:
@@ -42,10 +42,11 @@ Everything you need to run a WoW private server — emulator cores, expansion ve
 | **Legion** | 7.3.5 | Limited support | — |
 | **Battle for Azeroth** | 8.x | Experimental | — |
 | **Shadowlands** | 9.x | Experimental | — |
-| **Dragonflight** | 10.x | In development | — |
-| **The War Within** | 11.x / 12.x | **TrinityCore master** | Early stage |
+| **Dragonflight** | 10.x | Superseded on TC master | — |
+| **The War Within** | 11.x | Superseded on TC master | — |
+| **Midnight** | 12.x | **TrinityCore master** (12.1.5) | Early stage |
 
-**AzerothCore** is the go-to for WotLK — largest community, most modules, best documentation. **TrinityCore** is the only core actively tracking retail WoW (master branch = The War Within 12.0.5).
+**AzerothCore** is the go-to for WotLK — largest community, most modules, best documentation. **TrinityCore** is the only core actively tracking retail WoW (master branch = Midnight 12.1.5.70961, Nov 2026).
 
 ---
 
@@ -53,7 +54,7 @@ Everything you need to run a WoW private server — emulator cores, expansion ve
 
 ### Tier 1: Actively Maintained, Production-Ready
 
-#### TrinityCore ⭐ 10,581
+#### TrinityCore ⭐ 10,920
 
 The most feature-complete WoW emulator. Only core actively tracking retail WoW.
 
@@ -61,16 +62,16 @@ The most feature-complete WoW emulator. Only core actively tracking retail WoW.
 - **Language:** C++
 - **Database:** MySQL/MariaDB + TDB (Trinity Database)
 - **Branches and supported versions:**
-  - `master` → **12.0.5.67602** (The War Within) — early/experimental
+  - `master` → **12.1.5.70961** (Midnight; allowed build bumped 2026-11-18) — early/experimental
   - `3.3.5` → **3.3.5a build 12340** (WotLK) — stable, mature
   - `cata_classic` → **4.4.2.60895** (Cataclysm Classic)
   - `wotlk_classic` → WotLK Classic support
 - **Scripting:** C++ scripts, SmartAI (SAI), WorldScripts
 - **Strengths:** Most complete scripting, active development, large contributor base
 - **Best for:** WotLK servers (3.3.5 branch), Cata Classic, cutting-edge retail emulation
-- **Latest TDB:** TDB 1200.26021 (2026-02-06)
+- **Latest TDBs (2026-09/08):** master TDB 1210.26091, 3.3.5 TDB 335.26091, cata_classic TDB 442.26081
 
-#### AzerothCore ⭐ 8,415
+#### AzerothCore ⭐ 9,232
 
 Community-driven WotLK emulator with modular architecture. Best ecosystem for custom content.
 
@@ -80,16 +81,16 @@ Community-driven WotLK emulator with modular architecture. Best ecosystem for cu
 - **Supported version:** **3.3.5a build 12340** (WotLK)
 - **Scripting:** C++, SmartAI, **Eluna Lua scripting**
 - **Key modules (via GitHub):**
-  - `mod-playerbots` (779 stars) — AI-controlled player bots
-  - `mod-individual-progression` (224 stars) — progressive content unlocking
-  - `mod-transmog` (166 stars) — transmogrification system
-  - `mod-autobalance` (146 stars) — auto-scale content to group size
-  - `mod-ollama-chat` (92 stars) — AI-powered NPC chat via LLM
-  - `mod-challenge-modes` (60 stars) — challenge mode dungeons
-  - `mod-arac` (54 stars) — All Races All Classes
+  - `mod-playerbots` (1,244 stars, now its own org: github.com/mod-playerbots) — AI-controlled player bots
+  - `mod-individual-progression` (297 stars) — progressive content unlocking
+  - `mod-transmog` (205 stars) — transmogrification system
+  - `mod-autobalance` (169 stars) — auto-scale content to group size
+  - `mod-ollama-chat` (139 stars) — AI-powered NPC chat via LLM
+  - `mod-challenge-modes` (70 stars) — challenge mode dungeons
+  - `mod-arac` (61 stars) — All Races All Classes
 - **Strengths:** Modular design, easiest to customize, largest WotLK community
 - **Best for:** WotLK servers with custom content, learning WoW emulation
-- **Wiki:** github.com/azerothcore/wiki (124 stars)
+- **Wiki:** github.com/azerothcore/wiki (138 stars)
 
 #### Cataclysm Preservation Project (TrinityCore Fork)
 
@@ -107,7 +108,7 @@ Community fork of TrinityCore specifically for **4.3.4 original Cataclysm**. Not
 
 ### Tier 2: Maintained, Specific Version Focus
 
-#### MaNGOS ⭐ 3,104
+#### MaNGOS ⭐ 3,106
 
 The original WoW emulator (since 2005). Modular architecture with version-specific repos.
 
@@ -140,7 +141,7 @@ Community fork of MaNGOS with active maintenance and fixes.
 
 ### Tier 3: Niche / Historical
 
-#### SkyFire ⭐ 549
+#### SkyFire ⭐ 605
 
 Mists of Pandaria emulator.
 
@@ -149,7 +150,7 @@ Mists of Pandaria emulator.
 - **Status:** Less active development, community-maintained
 - **Best for:** MoP servers when MaNGOS Four isn't sufficient
 
-#### ArcEmu ⭐ 377
+#### ArcEmu ⭐ 379
 
 Legacy WotLK emulator.
 
@@ -158,7 +159,7 @@ Legacy WotLK emulator.
 - **Status:** Historical/legacy, not actively developed
 - **Best for:** Historical reference, learning
 
-#### OregonCore ⭐ 162
+#### OregonCore ⭐ 162 (no commits since 2019-11, treat as archived) (no commits since 2019-11, treat as archived)
 
 Burning Crusade emulator.
 
@@ -183,8 +184,9 @@ Burning Crusade emulator.
 | Legion | 7.3.5 | — | 7.3.5 | Limited |
 | Battle for Azeroth | 8.x | — | 8.x | Experimental |
 | Shadowlands | 9.x | — | 9.x | Experimental |
-| Dragonflight | 10.x | — | 10.x | In development |
-| The War Within | 11.x/12.x | 67602 | 12.0.5 | TrinityCore master (early) |
+| Dragonflight | 10.x | — | 10.x | Superseded on TC master |
+| The War Within | 11.x | — | 11.2.7 | Superseded on TC master |
+| Midnight | 12.x | 70961 | 12.1.5 | TrinityCore master (early) |
 
 **Reality check:** WotLK (3.3.5a) has the most mature emulation. Cata and MoP are playable but less complete. Legion+ emulation is in early stages — expect missing content and bugs.
 
@@ -277,10 +279,11 @@ All cores use a similar 3-database architecture:
 
 TrinityCore's official world database. Versioned releases tied to game builds.
 
-- **Latest:** TDB 1200.26021 (2026-02-06) for retail master
-- **Latest 3.3.5a:** TDB 335.25101 (2025-10-21)
+- **Latest master:** TDB 1210.26091 (2026-09-09)
+- **Latest 3.3.5a:** TDB 335.26091 (2026-09-09), asset `TDB_full_world_335.26091_2026_09_09.7z`
+- **Latest cata_classic:** TDB 442.26081 (2026-08-14)
 - **Download URL pattern:** `https://github.com/TrinityCore/TrinityCore/releases/download/TDB<build>.<rev>/TDB_full_world_<build>.<rev>_<date>.7z`
-  - **Pitfall:** the release *name* has a space (e.g. `TDB 335.25101`) but the URL *tag* does NOT (e.g. `TDB335.25101`). URL-encoding the space returns 404. See pitfall #20.
+  - **Pitfall:** the release *name* has a space (e.g. `TDB 335.25101`) but the URL *tag* does NOT (e.g. `TDB335.25101`). URL-encoding the space returns 404. Pull exact asset names with `gh api repos/TrinityCore/TrinityCore/releases --jq '.[].assets[].name'`.
 - **Update process:** TrinityCore has a built-in auto-updater that applies SQL migrations on startup
 
 ### Database Import Process
@@ -305,7 +308,7 @@ Most cores include auto-updaters that handle SQL migrations on startup. No manua
 
 ## 5. Key Tools
 
-### Keira3 ⭐ 414
+### Keira3 ⭐ 470 (v3.10.5)
 
 Web-based database editor for AzerothCore. The best tool for editing game data without raw SQL.
 
@@ -320,7 +323,7 @@ Web-based database editor for AzerothCore. The best tool for editing game data w
 - **Install:** Download from GitHub releases or build from source
 - **Usage:** Connect to your MySQL database, browse and edit game data
 
-### Eluna (Lua Scripting Engine) ⭐ 439
+### Eluna (Lua Scripting Engine) ⭐ 458
 
 Lua scripting engine for WoW emulators. Allows writing scripts without recompiling.
 
@@ -342,7 +345,7 @@ end
 RegisterCreatureGossipEvent(CREATURE_ID, 1, OnGossipHello)
 ```
 
-### WowPacketParser ⭐ 504
+### WowPacketParser ⭐ 541
 
 Parse WoW packet captures (sniffs) to extract game data.
 
@@ -678,7 +681,7 @@ cp -r mmaps /opt/azerothcore/data/
 # appendWindowsPath = false  # Prevents slow Windows path lookups
 
 # Mount Windows drives with metadata for proper permissions
-sudo mount -t drvfs C: /mnt/c -o metadata,uid=rue,gid=rue
+sudo mount -t drvfs C: /mnt/c -o metadata,uid=$(id -u),gid=$(id -g)
 ```
 
 ### WSL Database Access
@@ -694,7 +697,7 @@ LoginDatabaseInfo = "127.0.0.1;3306;acore;password;acore_auth"
 
 ## 13. Automation Scripts
 
-Ready-to-use scripts are available in `scripts/` directory. See the skill folder at `~/.hermes/skills/gaming/wow-server-emulator/scripts/`.
+Ready-to-use scripts are available in `scripts/` directory. Paths below are relative to the skill folder.
 
 ### build-azerothcore.sh
 
@@ -824,7 +827,7 @@ For containerized development/testing with env file support:
 
 Most WoW server admins eventually want a real-time dashboard: live status, start/stop buttons, a tailing console, online players, and resource metrics. The community tools (AzerothPanel, etc.) are heavyweight and tied to specific cores. A minimal custom panel is ~500 lines of Node.js and 1000 lines of frontend and gives you everything you need.
 
-**Reference implementation:** `~/wow-servers/myrealm/admin-panel/` — full source, README, screenshot, and systemd service example. Built June 2026 for MyRealm (WotLK 3.3.5a TC+Eluna). Tested and working.
+**Proven in production:** this design ran a live WotLK 3.3.5a TC+Eluna realm (built June 2026). The references below carry the full code.
 
 ### Architecture (the pattern works for any core)
 
@@ -897,7 +900,7 @@ WebSocket emits: `status`, `players`, `metrics`, `log` (per-line as files grow).
 
 A bare admin panel has **no auth**. Do not expose it to the public internet without a reverse proxy (nginx + basic auth, Cloudflare Tunnel with Access, etc.). On a home LAN with WSL port forwarding, it's fine.
 
-For the full architecture, including the Socket.IO log-streaming code (chokidar byte-position tracking), the FIFO command writer, the MySQL pool setup, and the frontend sparkline canvas code, see `references/web-admin-panel.md`. For a working reference implementation, see `~/wow-servers/myrealm/admin-panel/`.
+For the full architecture, including the Socket.IO log-streaming code (chokidar byte-position tracking), the FIFO command writer, the MySQL pool setup, and the frontend sparkline canvas code, see `references/web-admin-panel.md`. 
 
 ---
 
@@ -948,17 +951,17 @@ For the full architecture, including the Socket.IO log-streaming code (chokidar 
 9. **Back up your database before applying updates** — migrations can fail
 10. **Eluna scripts go in `lua_scripts/` folder** — and are hot-reloadable
 11. **SmartAI entries are in the `smart_scripts` table** — not in C++ code
-12. **When searching for user WoW projects, check `~` first** — scanning `/mnt/c`, `/mnt/d`, `/mnt/e` with `find` times out on large drives. Use `find ~ -maxdepth 5 -iname "*keyword*"` before resorting to `/mnt/*` scans.
-13. **MariaDB version check fails with TrinityCore** — MariaDB reports protocol version 5.5.5, TrinityCore requires >= 5.7. Patch `DatabaseWorkerPool.cpp` to lower `MIN_MYSQL_SERVER_VERSION` to `50500u`. See `cata-realm` skill's `references/mariadb-version-fix.md`.
+12. **When searching for existing WoW projects, check `$HOME` first** — scanning `/mnt/c`, `/mnt/d`, `/mnt/e` with `find` times out on large drives. Use `find ~ -maxdepth 5 -iname "*keyword*"` before resorting to `/mnt/*` scans.
+13. **MariaDB version check fails with TrinityCore** — MariaDB reports protocol version 5.5.5, TrinityCore requires >= 5.7. Patch `DatabaseWorkerPool.cpp` to lower `MIN_MYSQL_SERVER_VERSION` to `50500u`. See `references/find-mysql-mariadb-shim.md`.
 14. **TrinityCore config reads from install/etc/, not build dir** — After building, copy `.conf` files to `<install-prefix>/etc/` or the server errors on startup.
 15. **Extractor make targets differ from directory names** — `make vmap4extractor` (not `vmap4_extractor`), `make vmap4assembler` (not `vmap4_assembler`). Use `make help | grep extract` to find correct names.
-16. **TCPP 4.3.4 connection_patcher cannot bypass BNet-64.dll's internal integrity check** — `Battle.net-64.dll` has an Authenticode signature AND an internal `LOCAL_VERIFY_HASH` self-check (visible via `strings`: "VERIFYING_HASH = TRUE/FALSE", "LOCAL_VERIFY_HASH CORRUPT_FILE Download is disabled, aborting check."). The connection_patcher modifies BNet/Signature/Portal/RSA offsets in the DLL but does NOT update the internal hash whitelist or rebuild the signature. When the integrity check fails, the BNet DLL cannot load `.auth` modules and the client falls back to raw Battle.net protocol (first byte 0x40 instead of 0x00 GRUNT) — exactly the "Client Disconnect reason:8 in 20-30ms with empty Auth.log" symptom. **The official fix is `client_launcher_64.exe` + `client_patcher_64.dll`** (runtime patcher that hooks the DLL before the integrity check runs), but these are Windows-only builds — `src/tools/CMakeLists.txt` has `if (WIN32) add_subdirectory(client_launcher/client_patcher)` guard, so `make client_launcher_64` on WSL returns "No rule to make target". No prebuilt binaries are shipped in TCPP releases. WSL users must either: (a) try the x86 (32-bit) client which has different offsets and may not have this issue, (b) build `client_launcher_64` on a Windows VM with VS2022+CMake+OpenSSL+Boost, or (c) switch to WotLK 3.3.5a (no BNet DLL). See `cata-realm` skill's `references/bnet-dll-integrity-check.md` for full diagnosis.
+16. **TCPP 4.3.4 connection_patcher cannot bypass BNet-64.dll's internal integrity check** — `Battle.net-64.dll` has an Authenticode signature AND an internal `LOCAL_VERIFY_HASH` self-check (visible via `strings`: "VERIFYING_HASH = TRUE/FALSE", "LOCAL_VERIFY_HASH CORRUPT_FILE Download is disabled, aborting check."). The connection_patcher modifies BNet/Signature/Portal/RSA offsets in the DLL but does NOT update the internal hash whitelist or rebuild the signature. When the integrity check fails, the BNet DLL cannot load `.auth` modules and the client falls back to raw Battle.net protocol (first byte 0x40 instead of 0x00 GRUNT) — exactly the "Client Disconnect reason:8 in 20-30ms with empty Auth.log" symptom. **The official fix is `client_launcher_64.exe` + `client_patcher_64.dll`** (runtime patcher that hooks the DLL before the integrity check runs), but these are Windows-only builds — `src/tools/CMakeLists.txt` has `if (WIN32) add_subdirectory(client_launcher/client_patcher)` guard, so `make client_launcher_64` on WSL returns "No rule to make target". No prebuilt binaries are shipped in TCPP releases. WSL users must either: (a) try the x86 (32-bit) client which has different offsets and may not have this issue, (b) build `client_launcher_64` on a Windows VM with VS2022+CMake+OpenSSL+Boost, or (c) switch to WotLK 3.3.5a (no BNet DLL). 
 17. **TCPP connection_patcher on Linux writes to `~/.wine/drive_c/...`, not the actual filesystem** — the patcher is hardcoded to assume a WINE environment. For WSL setups where the real Windows cache lives at `/mnt/c/ProgramData/Blizzard Entertainment/Battle.net/Cache/`, you must `rm -rf ~/.wine/drive_c/ProgramData && ln -s /mnt/c/ProgramData ~/.wine/drive_c/ProgramData` before running the patcher — otherwise the patched `.auth` files are written to a stub directory the BNet client never sees. Also: TCPP AuthModules repo already ships pre-patched `.auth` files at the correct paths with SHA-256 matching the filename, so re-running the connection_patcher's Password patch is a no-op — just `cp -r` from the AuthModules repo to the Windows cache.
 18. **TrinityCore SRP6 verifier algorithm** (3.3.5a, Eluna TC fork `ElunaLuaEngine/ElunaTrinityWotlk` master branch) — when registering accounts directly in the auth DB instead of via `account create`, the verifier must match TC's exact algorithm or login fails with "[AuthChallenge] account X tried to login with invalid password!" even though the account IS found:
     ```
     v = g ^ SHA1(salt || SHA1(UPPER(username) || ":" || UPPER(password))) mod N
     g = 7
-    N = 894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7  (32 bytes)
+    N = 894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7  (32 bytes)
     ```
     CRITICAL GOTCHA — **`BigNumber::ToByteArray<32>()` defaults to LITTLE-ENDIAN** (see `src/common/Cryptography/BigNumber.h` line 126: `ToByteArray(bool littleEndian = true) const`). Store the verifier as 32 bytes **LITTLE-ENDIAN** in the `account.verifier` BINARY(32) column. Python: `pow(g, x, N).to_bytes(32, 'little')` — **NOT `'big'`**. Using big-endian byte-reverses the verifier and every login attempt fails with "invalid password" while the account is correctly found. The WoW client computes its proof using the password the user typed (no uppercasing of password), so the user MUST type the password in the exact case used to compute the verifier. Since `AccountMgr::CreateAccount` uppercases both username and password via `Utf8ToUpperOnlyLatin` before computing the verifier, the user must type the password in whatever case was used to register. **Simplest workflow: just use the worldserver console `account create <user> <pass>` and `account set password <user> <newpass>` commands — they use TC's own code path and produce bit-exact verifiers, sidestepping all of this.** For scripting, write a tiny C++ tool that calls `Trinity::Crypto::SRP6::MakeRegistrationData(username, password)` directly — link against `build/src/common/libcommon.a` + `build/dep/fmt/libfmt.a` + `-lssl -lcrypto`. Source file: `src/common/Cryptography/Authentication/SRP6.h` and `SRP6.cpp`. See `references/srp6-account-registration.md` for the full bit-exact generator and SQL.
 19. **MariaDB doesn't ship a CMake config file** — `find_package(MySQL COMPONENTS lib)` fails on Debian/Ubuntu MariaDB installs even with `libmariadb-dev` installed (only `mariadb_config` is provided). Symptom: `CMake Error: The link interface of target "mysql" contains: MySQL::MySQL but the target was not found`. Fix: provide a `FindMySQL.cmake` shim in your build dir that calls `mariadb_config --include --libs --version` and creates the `MySQL::MySQL` imported target manually, then pass `-DCMAKE_MODULE_PATH=<path>` to cmake. A working shim is in `references/find-mysql-mariadb-shim.md`. Triggers on every TC/AzerothCore/MaNGOS build on Linux distros that default to MariaDB (Ubuntu, Debian, Mint, etc.).
@@ -977,7 +980,7 @@ For the full architecture, including the Socket.IO log-streaming code (chokidar 
     echo "server shutdown 5" > /tmp/ws_input
     ```
     The FIFO stays open and reusable — no need to be in the worldserver's terminal. Combine with `cronjob` or shell scripts for automated admin tasks. This is also the only reliable way to send commands when the worldserver is running under `nohup` (since `kill -SIGINT` works but is fragile).
-26. **TrinityCore SRP6 verifier uses SHA-1, not SHA-256** — `src/common/Cryptography/Authentication/SRP6.cpp::CalculateVerifier` does `v = g ^ SHA1(salt || SHA1(UPPER(user) || ":" || UPPER(pass))) mod N` with `g=7` and the exact 32-byte N `894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7`. (SHA-256 looks plausible — same digest length, both "secure" — but produces verifiers that authserver silently rejects with `'account X tried to login with invalid password!'`.) The WoW client side uses SHA-1 too. See `scripts/create_tc_account.py`.
+26. **TrinityCore SRP6 verifier uses SHA-1, not SHA-256** — `src/common/Cryptography/Authentication/SRP6.cpp::CalculateVerifier` does `v = g ^ SHA1(salt || SHA1(UPPER(user) || ":" || UPPER(pass))) mod N` with `g=7` and the exact 32-byte N `894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7`. (SHA-256 looks plausible — same digest length, both "secure" — but produces verifiers that authserver silently rejects with `'account X tried to login with invalid password!'`.) The WoW client side uses SHA-1 too. See `scripts/create_tc_account.py`.
 27. **TrinityCore uppercases username at registration AND login, but NOT password** — `AccountMgr::CreateAccount` calls `Utf8ToUpperOnlyLatin` on both `username` and `password` before hashing for the verifier. `AuthSession` uppercases the username on login (so users can type any case for it) but does NOT uppercase the password. Result: the user must type the password in the EXACT case used at registration. **Easiest convention: pick a case (all-caps, all-lowercase, or no letters at all) and tell users the password in the same case.** Bit-exact script-based account creation is the only way to avoid this if you need mixed-case passwords — see pitfall #18.
 28. **Realmlist is configured in the auth DB `realmlist` table, NOT in `worldserver.conf`** — there is no `RealmName` setting in the worldserver config. The realm name, address, port, icon, timezone, and gamebuild are all columns of the `realmlist` table in the auth database. Update via SQL: `UPDATE realmlist SET name='YourRealm', address='1.2.3.4', port=8085, gamebuild=12340 WHERE id=1;`. The `address` field is what the client connects to for the world port — make sure it matches what the client can reach.
 29. **WSL2 → Windows client: `127.0.0.1` works AND is more stable than the eth0 IP** — with default `localhostForwarding=true` in WSL (the default), the Windows WoW client connecting to `127.0.0.1:3724` is automatically forwarded to the WSL2 instance's authserver. This is simpler than telling users to use the WSL2 eth0 IP (which **changes on every WSL restart** — WSL2 assigns a new /20 subnet on `wsl --shutdown` or reboot). Configure the realmlist as `set realmlist 127.0.0.1` and forget about IP drift. Verify with `Test-NetConnection -ComputerName 127.0.0.1 -Port 3724` from Windows PowerShell. If `127.0.0.1` doesn't work (older WSL, custom config), the eth0 IP from `hostname -I` (e.g. `172.20.48.10`) also works — bind auth+world to `0.0.0.0` inside WSL2 in both cases. The auth.log will show the source IP as `127.0.0.1` (forwarded) regardless of which address the client used. See `references/wsl2-networking.md`.
@@ -1042,7 +1045,7 @@ After setup, verify:
 - `references/cata-preservation-project-build.md` — Local build notes for the Cataclysm Preservation Project TrinityCore fork (4.3.4) at `~/cata-trinitycore/`.
 - `references/srp6-account-registration.md` — Bit-exact SRP6 verifier computation (SHA1, LITTLE-ENDIAN `BigNumber::ToByteArray`) with a tiny C++ tool that links against `libcommon.a` and calls `SRP6::MakeRegistrationData` directly. Use when scripting accounts outside the worldserver console.
 - `references/find-mysql-mariadb-shim.md` — Drop-in `FindMySQL.cmake` shim for the MariaDB-on-Debian/Ubuntu `find_package(MySQL)` failure, plus the MariaDB version-check patch.
-- `references/web-admin-panel.md` — Full recipe for building a real-time web admin dashboard for any TC/AzerothCore/MaNGOS server. PID detection (ps + awk, not pgrep), FIFO command writer, chokidar byte-position log streaming, online-players query, realmlist query, Socket.IO polling cadence, WoW class icon URLs, class color palette, Cinzel font, drop-in CSS variables, sparkline canvas, systemd service, hand-built SVG asset recipe, **"operational controls must be visually prominent" pitfall**. Reference implementation at `~/wow-servers/myrealm/admin-panel/`.
+- `references/web-admin-panel.md` — Full recipe for building a real-time web admin dashboard for any TC/AzerothCore/MaNGOS server. PID detection (ps + awk, not pgrep), FIFO command writer, chokidar byte-position log streaming, online-players query, realmlist query, Socket.IO polling cadence, WoW class icon URLs, class color palette, Cinzel font, drop-in CSS variables, sparkline canvas, systemd service, hand-built SVG asset recipe, **"operational controls must be visually prominent" pitfall**. 
 - `references/wotlk-themed-admin-panel.md` — Specific recipe for a **WotLK frost-and-steel themed** multi-section sidebar admin panel (12 nav items, dashboard + GM tools + server status + database browser). WotLK color palette (extracted from a real reference image), panel/card/ornament CSS recipes, hand-built SVG asset recipes (helm crest, KPI emblems, nav icons, action icons, corner ornaments), multi-line activity chart, view router pattern, GM.log parser regex. Use this when the user wants the "admin product" feel rather than a single-page dashboard.
 - `scripts/check-latest-wow.sh` — Quick version checker script for TrinityCore, AzerothCore, TDB, and popular modules.
 - `references/wsl2-networking.md` — WSL2 → Windows networking recipe for WoW: finding the WSL2 IP, binding `0.0.0.0`, setting the client realmlist, Windows firewall rules, IP-stability options.
@@ -1055,5 +1058,6 @@ After setup, verify:
 
 ## Related Skills
 
-- **`cata-realm`** — Full guide for setting up a Pleaseland-style Cataclysm 4.3.4 fun realm with custom gears, NPCs, high rates, PVP areas, and starter rewards.
-- **`myrealm-wotlk-server`** — Operational playbook for a specific 3.3.5a WotLK fun-realm instance on WSL2 (TrinityCore + Eluna). Contains exact paths, MariaDB credentials, GM account, the worldserver FIFO console pattern, and ready-to-use `start-server.sh` / `stop-server.sh` / `restart-worldserver.sh` / `worldserver-cmd.sh` / `backup-wow.sh` scripts. Use as a working template for any new TC+Eluna WotLK private server.
+- **`minecraft-server-builder`** (same repo): the Minecraft counterpart, same structure.
+- Per-realm operational playbooks (paths, credentials, start/stop scripts) belong in a private skill of your own;
+  keep this one generic so it stays publishable.

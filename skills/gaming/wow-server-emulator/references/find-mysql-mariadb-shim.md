@@ -89,4 +89,4 @@ After build, worldserver may refuse to start with:
 [ERROR] MariaDB version check failed. Your server: 10.11.x  Required: >= 5.7.0
 ```
 
-This is a known TC bug — MariaDB reports protocol version 5.5.5 in the handshake. Fix: patch `src/server/database/Database/DatabaseWorkerPool.cpp` to lower `MIN_MYSQL_SERVER_VERSION` from `50700u` to `50500u`. See `cata-realm` skill's `references/mariadb-version-fix.md` if you hit this.
+This is a known TC bug — MariaDB reports protocol version 5.5.5 in the handshake. Fix: patch `src/server/database/Database/DatabaseWorkerPool.cpp` to lower `MIN_MYSQL_SERVER_VERSION` from `50700u` to `50500u`.

@@ -16,8 +16,8 @@ use the same constants and hash function.
 
 ```cpp
 g = 7
-N = 0x894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7
-        (96 hex chars = 32 bytes, big-endian)
+N = 0x894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7
+        (64 hex chars = 32 bytes, written big-endian here as a number)
 ```
 
 The 32-byte N is the exact constant from `SRP6::N`. There are near-duplicates
@@ -42,7 +42,8 @@ Where:
 - `salt` is 32 random bytes
 - `username` and `password` are **UPPERCASED** before hashing via
   `Utf8ToUpperOnlyLatin` (see `AccountMgr::CreateAccount`)
-- The verifier is stored as a 32-byte big-endian integer
+- `x` is read from the SHA-1 digest as a **little-endian** integer, and the verifier is stored as a 32-byte
+  **little-endian** integer (`BigNumber::ToByteArray<32>()` defaults to little-endian)
 
 ### Login (verifier verification)
 
@@ -88,8 +89,10 @@ Causes in order of likelihood:
    SHA-512. Both produce 32-byte digests which makes this easy to miscode.
 2. **Wrong N constant** — easy to copy from a different emulator's docs.
    Re-check against `SRP6::N` in the source.
-3. **Wrong endianness** — verifier must be stored as 32-byte **big-endian**.
-   `int.to_bytes(32, 'big')` in Python; `ToByteArray<32>()` in TC's BigNumber.
+3. **Wrong endianness** — verifier must be stored as 32-byte **little-endian**, and `x` is
+   decoded little-endian too: `int.from_bytes(x, 'little')` / `v.to_bytes(32, 'little')` in Python
+   (`ToByteArray<32>()` in TC's BigNumber defaults to `littleEndian = true`). Big-endian is the most
+   common mistake after SHA-256: every login fails with "invalid password" while the account is found.
 4. **Wrong column lengths** — `salt` and `verifier` columns are `binary(32)`.
    If you stored a hex string, MySQL will pad/trim it.
 5. **Case mismatch** — user typed a mixed-case password but it was
@@ -112,13 +115,14 @@ Causes in order of likelihood:
 import hashlib, os
 
 G = 7
-N = int("894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7", 16)
+N = int("894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7", 16)
 
 def make_verifier(username: str, password: str) -> tuple[bytes, bytes]:
     inner = hashlib.sha1(f"{username.upper()}:{password.upper()}".encode()).digest()
     salt = os.urandom(32)
     x = hashlib.sha1(salt + inner).digest()
-    v = pow(G, int.from_bytes(x, "big"), N).to_bytes(32, "big")
+    # Both x and v are LITTLE-endian (verified byte-exact against a TC-created account, 2026-09-23)
+    v = pow(G, int.from_bytes(x, "little"), N).to_bytes(32, "little")
     return salt, v
 ```
 

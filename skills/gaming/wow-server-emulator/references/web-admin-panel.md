@@ -4,9 +4,8 @@ A battle-tested recipe for building a real-time web admin panel for any
 TrinityCore / AzerothCore / MaNGOS server. ~500 lines of Node.js backend,
 ~1000 lines of vanilla frontend, zero build step, real WoW class icons.
 
-The reference implementation lives at
-`~/wow-servers/myrealm/admin-panel/` — clone that directory
-or copy it as a starting point.
+Everything below comes from a panel that ran a live realm; the code blocks are
+the working pieces, so assemble them into your own `admin-panel/` directory.
 
 ---
 
@@ -70,7 +69,7 @@ make all the assets you need" — and for good reason:
 A working hand-built WotLK asset library (helm crest, frost skull, crossed
 swords, ice spire, frost rune, 5 KPI emblems, 12 nav icons, 3 server
 icons, 4 action icons, 4 corner ornaments) ships with the
-`~/wow-servers/myrealm/admin-panel/public/assets/` directory.
+`admin-panel/public/assets/` directory.
 Copy the whole `assets/` folder and reuse. **Only exception:** the WoW
 **class icons** (`https://wow.zamimg.com/images/wow/icons/medium/class_<name>.jpg`)
 are fine to use — they're community-acceptable for tooltips and have been
@@ -423,8 +422,7 @@ Add a subtle SVG rune/sigil background pattern:
 
 ## Start/Stop wiring
 
-Just call the existing scripts from the `myrealm-wotlk-server` skill, or
-your own:
+Call your realm's start/stop scripts:
 
 ```js
 function runScript(name, args = []) {
@@ -492,8 +490,7 @@ sudo systemctl enable --now wow-admin
       wasn't started with a FIFO, `sendConsoleCommand` returns
       `{ok: false, error: 'FIFO not present'}`
 - [ ] Test stop/start cycles — if the worldserver hangs on SIGTERM, your
-      `stop-server.sh` should escalate to SIGKILL after 5 s (the
-      `myrealm-wotlk-server/scripts/stop-server.sh` does this)
+      `stop-server.sh` should escalate to SIGKILL after 5 s (TERM, wait 5 s, then KILL)
 - [ ] Set `LogsDir` correctly in your server's `.conf` files — TC writes to
       stdout OR to `LogsDir` depending on whether stdout is a TTY. See
       pitfall #21 in the umbrella skill.
@@ -502,7 +499,7 @@ sudo systemctl enable --now wow-admin
 
 ## Reference: working implementation
 
-`~/wow-servers/myrealm/admin-panel/`
+Layout of the production panel this guide was written from:
 
 - `server.js` — 510 lines, full backend (Express + Socket.IO + chokidar + MySQL)
 - `public/index.html` — full dashboard layout

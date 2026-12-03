@@ -5,7 +5,7 @@ create_tc_account.py — Create a TrinityCore account with the correct SRP6 veri
 TrinityCore stores the password as a verifier, not a hash. It uses RFC 5054
 SRP6 with SHA-1 (NOT SHA-256 — common mistake!) and these constants:
     g = 7
-    N = 0x894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7
+    N = 0x894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7
 
 Verifier formula (from src/common/Cryptography/Authentication/SRP6.cpp):
     x = SHA1( salt || SHA1( UPPER(username) || ":" || UPPER(password) ) )
@@ -29,9 +29,9 @@ CRITICAL gotchas:
 Usage:
     python3 create_tc_account.py \\
         --db-user root \\
-        --db-name myrealm_auth \\
+        --db-name auth \\
         --username admin \\
-        --password myrealm \\
+        --password change_me \\
         --gmlevel 3
 
 Requires:
@@ -46,7 +46,7 @@ import sys
 
 # TrinityCore SRP6 constants — DO NOT CHANGE. See SRP6.cpp.
 G = 7
-N_HEX = "894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7"
+N_HEX = "894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7"
 N = int(N_HEX, 16)
 
 
@@ -65,9 +65,13 @@ def make_verifier(username: str, password: str) -> tuple[bytes, bytes]:
     salt = os.urandom(32)
     # Outer: SHA1( salt || inner )
     x = hashlib.sha1(salt + inner).digest()
-    # Verifier: g^x mod N, stored as 32-byte big-endian.
-    v_int = pow(G, int.from_bytes(x, "big"), N)
-    verifier = v_int.to_bytes(32, "big")
+    # Verifier: g^x mod N, stored as 32-byte LITTLE-endian.
+    # VERIFIED BYTE-EXACT 2026-09-23 against a real account's stored verifier
+    # (both x and v little-endian). The previous big-endian code here produced a
+    # verifier the authserver rejects with "invalid password" on every login.
+    # See pitfall #18 and references/srp6-account-registration.md.
+    v_int = pow(G, int.from_bytes(x, "little"), N)
+    verifier = v_int.to_bytes(32, "little")
     return salt, verifier
 
 
@@ -101,7 +105,7 @@ def main():
     if len(username) > 32:
         sys.exit("ERROR: username > 32 chars (TrinityCore limit)")
 
-    email = args.email or f"{username}@myrealm.local"
+    email = args.email or f"{username}@localhost.local"
     if len(email) > 255:
         sys.exit("ERROR: email > 255 chars")
 

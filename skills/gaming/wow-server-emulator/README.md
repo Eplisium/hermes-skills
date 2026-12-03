@@ -1,22 +1,19 @@
 # ⚔️ World of Warcraft Server Emulator — Hermes Agent Skill
 
-> A comprehensive knowledge base for running WoW private servers — every emulator core, every expansion from Vanilla through The War Within, repacks, databases, scripting engines, tools, Docker, building from source, and community resources.
+> A comprehensive knowledge base for running WoW private servers — every emulator core, every expansion from Vanilla through Midnight, repacks, databases, scripting engines, tools, Docker, building from source, and community resources.
 
-**Current for May 2026**
+**Current for December 2026** (versions and TDBs re-verified against GitHub on 2026-12-03)
 
 ---
 
 ## 🚀 Install
 
 ```bash
-hermes skills install https://raw.githubusercontent.com/Eplisium/wow-server-emulator/main/SKILL.md
-```
+# Full skill (SKILL.md + references/ + scripts/ + templates/)
+hermes skills install Eplisium/hermes-skills/skills/gaming/wow-server-emulator
 
-Or from the Hermes Skills Hub:
-```bash
-hermes skills search "wow"
-hermes skills inspect wow-server-emulator
-hermes skills install wow-server-emulator
+# Or tap the whole collection
+hermes skills tap add Eplisium/hermes-skills
 ```
 
 ---
@@ -27,10 +24,10 @@ hermes skills install wow-server-emulator
 |-----------|---------|-----------------|-------|
 | **Classic / Vanilla** | 1.12.1 | CMaNGOS Classic | — |
 | **The Burning Crusade** | 2.4.3 | CMaNGOS TBC | — |
-| **Wrath of the Lich King** | 3.3.5a | **AzerothCore** ⭐ | 8,415 |
-| **Cataclysm** | 4.3.4 / 4.4.2 | TrinityCore Cata | — |
-| **Mists of Pandaria** | 5.4.8 | SkyFire 548 | 549 |
-| **The War Within** | 12.0.5 | TrinityCore master | 10,581 |
+| **Wrath of the Lich King** | 3.3.5a | **AzerothCore** ⭐ | 9,232 |
+| **Cataclysm** | 4.3.4 / 4.4.2 | Cata Preservation Project (4.3.4) / TrinityCore `cata_classic` (4.4.2) | — |
+| **Mists of Pandaria** | 5.4.8 | SkyFire 548 | 605 |
+| **Midnight** | 12.1.5 | TrinityCore master | 10,920 |
 
 **AzerothCore** is the go-to for WotLK — largest community, most modules, best docs. **TrinityCore** is the only core actively tracking retail WoW.
 
@@ -42,27 +39,27 @@ hermes skills install wow-server-emulator
 
 | Core | Stars | Versions | Focus |
 |------|-------|----------|-------|
-| **TrinityCore** | 10,581 | WotLK, Cata Classic, Retail | Most complete, tracks retail |
-| **AzerothCore** | 8,415 | WotLK 3.3.5a | Modular, best community |
-| **MaNGOS** | 3,104 | Vanilla → MoP | Original emulator (since 2005) |
+| **TrinityCore** | 10,920 | WotLK, Cata Classic, Retail | Most complete, tracks retail |
+| **AzerothCore** | 9,232 | WotLK 3.3.5a | Modular, best community |
+| **MaNGOS** | 3,106 | Vanilla → MoP | Original emulator (since 2005) |
 | **CMaNGOS** | — | Vanilla, TBC, WotLK | Active MaNGOS fork |
-| **SkyFire** | 549 | MoP 5.4.8 | Mists of Pandaria |
-| **ArcEmu** | 377 | WotLK 3.3.5a | Legacy |
-| **OregonCore** | 162 | TBC 2.4.3 | Burning Crusade |
+| **SkyFire** | 605 | MoP 5.4.8 | Mists of Pandaria |
+| **ArcEmu** | 379 | WotLK 3.3.5a | Legacy |
+| **OregonCore** | 162 | TBC 2.4.3 | Inactive since 2019 |
 
 ### 📦 Databases
 
 - **TDB** (Trinity Database) — official TrinityCore world database
 - **AzerothCore DB** — acore_world, acore_characters, acore_auth
 - **MaNGOS DB** — version-specific databases
-- **Keira3** — web-based database editor (414 stars)
+- **Keira3** — web-based database editor (470 stars, v3.10.5)
 
 ### 🔧 Tools
 
 | Tool | Stars | Purpose |
 |------|-------|---------|
 | **Keira3** | 414 | Web DB editor for AzerothCore |
-| **Eluna** | 439 | Lua scripting engine |
+| **Eluna** | 458 | Lua scripting engine |
 | **WowPacketParser** | 504 | Parse packet captures to SQL |
 | **mod-playerbots** | 779 | AI player bots |
 | **Connection Patcher** | — | Client realmlist patching |

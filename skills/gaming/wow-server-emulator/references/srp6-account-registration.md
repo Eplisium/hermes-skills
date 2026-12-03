@@ -1,6 +1,6 @@
 # TrinityCore SRP6 — Bit-Exact Account Registration
 
-When you need to create TrinityCore accounts directly in the `myrealm_auth.account` table (bypassing `account create` because the worldserver console is hard to reach via stdin or you want to script registrations), you MUST match TC's exact algorithm or every login fails with `[AuthChallenge] account X tried to login with invalid password!` even though the account is found.
+When you need to create TrinityCore accounts directly in the `auth.account` table (bypassing `account create` because the worldserver console is hard to reach via stdin or you want to script registrations), you MUST match TC's exact algorithm or every login fails with `[AuthChallenge] account X tried to login with invalid password!` even though the account is found.
 
 ## The Algorithm
 
@@ -18,7 +18,7 @@ return _g.ModExp(
 
 Parameters:
 - `g = 7` (1 byte)
-- `N = 894B645E89E1535BBDAD5B8B290650530801B18EBFBB5E8FAB3C82872A3E9BB7` (32 bytes, hex from `SRP6.cpp` line 28)
+- `N = 894B645E89E1535BBDAD5B8B290650530801B18EBFBF5E8FAB3C82872A3E9BB7` (32 bytes, hex from `SRP6.cpp` line 28)
 - Hash: SHA1 (not SHA256 — this trips up half the online guides)
 - `username` and `password` MUST be passed through `Utf8ToUpperOnlyLatin` FIRST (per the comment in `SRP6.h` line 44–45 and the call in `AccountMgr.cpp` line 53–54)
 
@@ -101,10 +101,10 @@ g++ -std=c++20 srp6_gen.o -o srp6_gen \
 
 **Run:**
 ```bash
-./srp6_gen admin MYREALM
+./srp6_gen admin CHANGEME
 # Output:
 # Username (uppercased): ADMIN
-# Password (uppercased): MYREALM
+# Password (uppercased): CHANGEME
 # Salt (hex):     5FBFA56D8111BCB2A9369BB2DC3B1FD497AF5095C87CC2403FCCFE0017067ED1
 # Verifier (hex): A3695B6A229A618DEFCB6D558D2ED1A6561764791CCD8C38DD3CA6989F8BF35C
 ```
@@ -119,7 +119,7 @@ UPDATE account SET
 WHERE username = 'admin';
 ```
 
-User logs in with `admin` / `MYREALM` (all caps).
+User logs in with `admin` / `CHANGEME` (all caps).
 
 ## If You Still Get "Invalid Password" After Bit-Exact Registration
 

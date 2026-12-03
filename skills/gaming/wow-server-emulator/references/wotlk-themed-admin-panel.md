@@ -7,10 +7,9 @@ the basic single-page dashboard in `web-admin-panel.md` and adds:
 - A real WotLK color palette (extracted from a reference image via vision)
 - A multi-section sidebar nav architecture (12 sections)
 - Hand-built SVG asset recipes (no copyrighted art)
-- A working asset library at `~/wow-servers/myrealm/admin-panel/public/assets/`
+- An asset library layout (`admin-panel/public/assets/`)
 
-The full reference implementation is at
-`~/wow-servers/myrealm/admin-panel/`.
+It was built for (and ran) a live 3.3.5a realm.
 
 ---
 
@@ -318,7 +317,7 @@ Every panel has the same 4 corner ornaments + 1px top edge highlight:
 ## Hand-built SVG asset recipes
 
 These are the 30+ SVGs that ship with the reference implementation at
-`~/wow-servers/myrealm/admin-panel/public/assets/`. The recipes
+`admin-panel/public/assets/`. The recipes
 are intentionally simple (gradients + basic shapes) so they're easy to
 reproduce and modify.
 
@@ -545,7 +544,7 @@ Full code in the reference impl `public/js/app.js` `renderActivityChart()`.
 
 ## Reference implementation
 
-`~/wow-servers/myrealm/admin-panel/`
+Layout of the production panel:
 
 - `public/index.html` (~600 lines) — full sidebar + 12 views
 - `public/css/style.css` (~1100 lines) — WotLK theme

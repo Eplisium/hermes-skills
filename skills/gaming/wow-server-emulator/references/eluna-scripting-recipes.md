@@ -4,8 +4,7 @@ Patterns, gotchas, and copy-pasteable code for the Eluna Lua engine shipped
 with TrinityCore/AzerothCore/MaNGOS. Companion to the
 `wow-server-emulator` umbrella skill (see pitfall #39 and #40 in `SKILL.md`).
 
-Tested on the MyRealm 3.3.5a TC + Eluna instance
-(`~/wow-servers/myrealm/`). The same patterns work on any
+Tested on a live 3.3.5a TC + Eluna realm. The same patterns work on any
 core that has Eluna linked in.
 
 ---
@@ -48,8 +47,7 @@ tail -50 logs/worldserver.log | grep -E 'Loaded and precompiled|searching'
 **Cold restart (when hot-reload isn't enough):**
 
 ```bash
-bash ~/.hermes/skills/gaming/myrealm-wotlk-server/scripts/start-server.sh
-# or whatever start script your realm uses
+bash ./start-server.sh   # whatever start script your realm uses
 ```
 
 ---
@@ -236,8 +234,8 @@ whenever a player maxes a profession or secondary skill. Drop it at
 local CONFIG = {
     enabled      = true,
     min_max_value = 375,            -- see SKILL_NAMES below
-    MSG  = "|cff69ccf0[MyRealm]|r |cffFFD100%s|r has reached |cffFF66CCmax %d|r in |cffFFD100%s|r — please love! <3",
-    SELF = "|cffFF66CCYou have mastered %s (%d) — the realm is proud of you, please love! <3",
+    MSG  = "|cff69ccf0[MyRealm]|r |cffFFD100%s|r has reached |cffFF66CCmax %d|r in |cffFFD100%s|r",
+    SELF = "|cffFF66CCYou have mastered %s (%d) — the realm is proud of you",
 }
 
 -- WotLK 3.3.5a SkillLine.dbc IDs (primary profs cap at 450, secondaries 450,
@@ -297,10 +295,8 @@ RegisterPlayerEvent(43, OnSkillChange)   -- PLAYER_EVENT_ON_SKILL_CHANGE
 RegisterPlayerEvent( 3, OnLogin)         -- PLAYER_EVENT_ON_LOGIN
 ```
 
-A canonical copy lives at
-`~/wow-servers/myrealm/lua_scripts/skill_max_broadcast.lua`
-(production) and `templates/skill-max-broadcast.lua` (this skill's
-copy-paste template).
+The production copy lives in the realm's `lua_scripts/skill_max_broadcast.lua`;
+`templates/skill-max-broadcast.lua` is this skill's copy-paste template.
 
 ---
 

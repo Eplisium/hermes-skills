@@ -93,7 +93,7 @@ https://github.com/TrinityCore/TrinityCore/releases/download/TDB335.25101/TDB_fu
 
 ```bash
 7z x TDB_full_world_335.25101_2025_10_21.7z
-sudo mysql myrealm_world < TDB_full_world_335.25101_2025_10_21.sql
+sudo mysql world < TDB_full_world_335.25101_2025_10_21.sql
 ```
 
 Worldserver auto-applies any newer SQL updates on first startup.
@@ -155,4 +155,4 @@ Short version: TC uses SHA1 (not SHA256) with N=`894B...9BB7`, AND `BigNumber::T
 - ✅ Authserver (PID 12928) and worldserver (PID 17344) running, ports 3724 + 8085 listening
 - ✅ Realm "MyRealm" registered at 172.20.48.10:8085
 - ✅ 5,744 .map files, 247 DBC files, 10,333 vmap files in data/
-- ✅ Login works with `admin` / `MYREALM` (all caps — see SRP6 notes for why)
+- ✅ Login works with `admin` / `CHANGEME` (all caps — see SRP6 notes for why)

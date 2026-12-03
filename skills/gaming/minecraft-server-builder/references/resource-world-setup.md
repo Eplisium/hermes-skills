@@ -192,7 +192,7 @@ send_command "mv create $WORLD_NAME normal -g minecraft:overworld"
 commands:
   resourceworld:
     aliases: [rw, mine, mining]
-    permission: "myrealm.resourceworld"
+    permission: "resourceworld.use"
     commands:
       - "mv tp {PLAYER} resource_world"
     cooldown: 60
