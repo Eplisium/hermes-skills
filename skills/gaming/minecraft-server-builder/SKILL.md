@@ -118,7 +118,7 @@ fragile). Pick the loader the client modpack uses.
 
 ### `scripts/mc.py` (stdlib only, tested)
 ```bash
-S=~/.hermes/skills/gaming/minecraft-server-builder/scripts/mc.py   # adjust to your install path
+S=~/.hermes/skills/gaming/minecraft-server-builder/scripts/mc.py   # adjust to your install path   # adjust to your install path
 python3 $S versions                         # everything upstream, JSON
 python3 $S download paper 26.3 ~/mc/srv     # STABLE build, sha256-verified
 python3 $S download purpur "" ~/mc/srv      # "" = newest

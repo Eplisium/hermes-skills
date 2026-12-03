@@ -9,7 +9,7 @@ SRP6 with SHA-1 (NOT SHA-256 — common mistake!) and these constants:
 
 Verifier formula (from src/common/Cryptography/Authentication/SRP6.cpp):
     x = SHA1( salt || SHA1( UPPER(username) || ":" || UPPER(password) ) )
-    verifier = g^x mod N   (stored as 32-byte big-endian)
+    verifier = g^x mod N   (x read little-endian; verifier stored as 32-byte LITTLE-endian)
 
 CRITICAL gotchas:
   1. SHA-1, not SHA-256. (Both are 32-byte digests, easy to mix up.)
@@ -36,11 +36,14 @@ Usage:
 
 Requires:
     - Python 3.7+
-    - mysql client in PATH (pass --sudo to run it as root)
+    - mysql client in PATH. On Debian/Ubuntu MariaDB, root uses unix_socket auth, so either run this
+      script as root or point --mysql-cmd at a client invocation that can log in
+      (e.g. --mysql-cmd "mysql --defaults-file=$HOME/.my.cnf").
 """
 import argparse
 import hashlib
 import os
+import shlex
 import subprocess
 import sys
 
@@ -79,11 +82,8 @@ def hex_upper(b: bytes) -> str:
     return b.hex().upper()
 
 
-def run_mysql(sql: str, db_user: str, db_name: str, sudo: bool) -> tuple[int, str, str]:
-    cmd = []
-    if sudo:
-        cmd.append("sudo")
-    cmd += ["mysql", "-u", db_user, db_name, "-e", sql]
+def run_mysql(sql: str, db_user: str, db_name: str, mysql_cmd: str) -> tuple[int, str, str]:
+    cmd = shlex.split(mysql_cmd) + ["-u", db_user, db_name, "-e", sql]
     res = subprocess.run(cmd, capture_output=True, text=True)
     return res.returncode, res.stdout, res.stderr
 
@@ -92,7 +92,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--db-user", default="root", help="MySQL user (default: root)")
     p.add_argument("--db-name", default="auth", help="Auth database name (default: auth)")
-    p.add_argument("--sudo", action="store_true", help="Run mysql via sudo")
+    p.add_argument("--mysql-cmd", default="mysql",
+                   help="mysql client command, split shell-style (default: mysql)")
     p.add_argument("--username", required=True, help="Account username")
     p.add_argument("--password", required=True,
                    help="Account password. USE ALL-LOWERCASE to avoid case-sensitivity issues at login.")
@@ -123,7 +124,7 @@ VALUES ('{username}',
         '{email}', '{email}',
         NOW(), '127.0.0.1', '127.0.0.1', 0, 2);
 """
-    rc, out, err = run_mysql(insert_sql, args.db_user, args.db_name, args.sudo)
+    rc, out, err = run_mysql(insert_sql, args.db_user, args.db_name, args.mysql_cmd)
     if rc != 0:
         if "Duplicate entry" in err:
             print(f"  ! Account '{username}' already exists. Updating password + clearing failed_logins/locked.")
@@ -135,7 +136,7 @@ SET salt = UNHEX('{salt_hex}'),
     locked = 0
 WHERE username = '{username}';
 """
-            rc, out, err = run_mysql(update_sql, args.db_user, args.db_name, args.sudo)
+            rc, out, err = run_mysql(update_sql, args.db_user, args.db_name, args.mysql_cmd)
             if rc != 0:
                 sys.exit(f"ERROR updating account: {err}")
         else:
@@ -144,7 +145,7 @@ WHERE username = '{username}';
     # 2. Get account id
     rc, out, err = run_mysql(
         f"SELECT id FROM account WHERE username = '{username}';",
-        args.db_user, args.db_name, args.sudo,
+        args.db_user, args.db_name, args.mysql_cmd,
     )
     if rc != 0 or not out.strip():
         sys.exit(f"ERROR: could not retrieve new account id: {err}")
@@ -160,7 +161,7 @@ INSERT INTO account_access (AccountID, SecurityLevel, RealmID)
 VALUES ({account_id}, {args.gmlevel}, {args.realm_id})
 ON DUPLICATE KEY UPDATE SecurityLevel = {args.gmlevel};
 """
-        rc, out, err = run_mysql(gm_sql, args.db_user, args.db_name, args.sudo)
+        rc, out, err = run_mysql(gm_sql, args.db_user, args.db_name, args.mysql_cmd)
         if rc != 0:
             sys.exit(f"ERROR setting GM level: {err}")
         realm_desc = "all realms" if args.realm_id == -1 else f"realm {args.realm_id}"
@@ -170,7 +171,7 @@ ON DUPLICATE KEY UPDATE SecurityLevel = {args.gmlevel};
     rc, out, err = run_mysql(
         f"SELECT username, HEX(salt), HEX(verifier), LENGTH(salt), LENGTH(verifier), failed_logins, locked "
         f"FROM account WHERE username = '{username}';",
-        args.db_user, args.db_name, args.sudo,
+        args.db_user, args.db_name, args.mysql_cmd,
     )
     if rc == 0 and out.strip():
         print(f"\nDB state:\n{out.rstrip()}")

@@ -34,7 +34,8 @@ Note: there is also a `master` branch on the unrelated `ElunaLuaEngine/ElunaTrin
 # post-install script fails). If apt fails with "update-alternatives: error: alternative
 # path /etc/mysql/mariadb.cnf doesn't exist", purge and reinstall:
 sudo apt-get purge -y 'mariadb-*' 'mysql-*'
-sudo rm -rf /var/lib/mysql /etc/mysql /var/log/mysql
+# move the old state aside (delete it later, once the new install works)
+sudo mv /var/lib/mysql /var/lib/mysql.old; sudo mv /etc/mysql /etc/mysql.old
 sudo apt-get install -y mariadb-server mariadb-client libmariadb-dev libssl-dev
 ```
 
