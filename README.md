@@ -38,7 +38,7 @@ hermes skills tap add Eplisium/hermes-skills
 - Current facts: Folia went STABLE on 2026-11-15, 26.4 is at RC, `pvp` is a gamerule, gamerules are snake_case, new single-folder world layout.
 
 **wow-server-emulator 1.6 → 1.7**
-- **Bug fix:** `scripts/create_tc_account.py` and the SRP6 references had a typo in the N constant and used big-endian byte order, so accounts created with the old script could never log in. Now little-endian with the correct N, proven byte-for-byte against TrinityCore's own `SRP6::MakeRegistrationData` (via the bundled `srp6_gen`).
+- **Bug fix:** `scripts/create_tc_account.py` and the SRP6 references had a typo in the N constant and used big-endian byte order, so accounts created with the old script could never log in. Now little-endian with the correct N, proven byte-for-byte against TrinityCore's own `SRP6::MakeRegistrationData` (via `scripts/srp6_gen.cpp`, a 30-line harness you build against your TrinityCore tree).
 - Retail tracking: 12.x is **Midnight**, not The War Within; TrinityCore master allows build 12.1.5.70961.
 - New TDBs: master 1210.26091, 3.3.5 335.26091, cata_classic 442.26081. Star counts and module list refreshed.
 - Machine-specific paths and realm names removed so every example is portable.

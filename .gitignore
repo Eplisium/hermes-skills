@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+# compiled helpers: build locally, never publish
+skills/gaming/wow-server-emulator/scripts/srp6_gen
